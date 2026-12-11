@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/projects.css' %}">
+
+<section class="projects">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h1>My Projects</h1>
+            <p>Here are some of the projects I've built using different technologies.</p>
+        </div>
+
+        <div class="project-grid">
+
+            {% for project in projects %}
+
+            <div class="project-card">
+
+                <div class="project-image">
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                        <img src="{% static 'images/no-image.png' %}" alt="No Image">
+                    {% endif %}
+
+                    <span class="status {{ project.status|lower }}">
+                        {{ project.status }}
+                    </span>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>{{ project.title }}</h3>
+
+                    <p>
+                        {{ project.description|truncatechars:9 }}....
+                    </p>
+
+                    <div class="technology">
+                        <strong>Technology:</strong>
+                        {{ project.technology }}
+                    </div>
+
+                    <div class="buttons">
+
+                        {% if project.github %}
+                        <a href="{{ project.github }}" target="_blank" class="github">
+                            GitHub
+                        </a>
+                        {% endif %}
+
+                        {% if project.live_demo %}
+                        <a href="{{ project.live_demo }}" target="_blank" class="demo">
+                            Live Demo
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <h2 class="empty">
+                No Projects Available.
+            </h2>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
