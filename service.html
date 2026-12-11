@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Services | Portfolio
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">My Services</h1>
+            <p class="text-muted">
+                I provide modern web development services using Python, Django, HTML, CSS, Bootstrap and JavaScript.
+            </p>
+        </div>
+
+        <div class="row g-4">
+         {% for service in services %}
+            <!-- Service 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card service-card h-100 shadow border-0">
+
+                    <div class="card-body text-center">
+
+
+                        <img src="{{ service.image.url }}"
+                             width="70">
+                        <div class="service-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+
+                        <h3 class="mt-4">{{ service.title }}</h3>
+
+                        <p>
+                            {{ service.description }}
+                        </p>
+
+                    </div>
+
+                </div>
+            </div>
+         {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
