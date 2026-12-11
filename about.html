@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Me{% endblock %}
+
+{% block content %}
+
+<section class="about-section">
+
+    <div class="container">
+
+        <!-- Page Title -->
+        <div class="about-title">
+            <h1>About Me</h1>
+        </div>
+
+
+        <div class="row align-items-start g-5">
+
+            <!-- =========================
+                 PROFILE IMAGE
+            ========================== -->
+            <div class="col-lg-5">
+
+                <div class="about-image">
+
+                    {% if profile.image %}
+                    <img src="{{ profile.image.url }}" alt="{{ profile.name }}">
+                    {% else %}
+                    <img src="{% static 'images/default-profile.png' %}" alt="Profile Image">
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 PROFILE INFORMATION
+            ========================== -->
+            <div class="col-lg-7">
+
+                {% if profile.title %}
+                <h2 class="about-role">
+                    {{ profile.title }}
+                </h2>
+                {% endif %}
+
+
+                {% if profile.slogan %}
+                <p class="about-slogan">
+                    {{ profile.slogan }}
+                </p>
+                {% endif %}
+
+
+                <!-- Personal Information -->
+                <div class="row g-4">
+                    <!-- Left Information -->
+                    <div class="col-md-6">
+                        <div class="info-box">
+                            {% if profile.name %}
+                            <p><strong>Name:</strong>{{ profile.name }}</p>{% endif %}
+                            {% if profile.age %}<p><strong>Age:</strong>
+                                {{ profile.age }}</p>{% endif %}
+
+
+                            {% if profile.country %}
+                            <p>
+                                <strong>Country:</strong>
+                                {{ profile.country }}
+                            </p>
+                            {% endif %}
+
+
+                            {% if profile.address %}
+                            <p>
+                                <strong>Address:</strong>
+                                {{ profile.address }}
+                            </p>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Right Information -->
+                    <div class="col-md-6">
+
+                        <div class="info-box">
+
+                            {% if profile.email %}
+                            <p>
+                                <strong>Email:</strong>
+                                {{ profile.email }}
+                            </p>
+                            {% endif %}
+
+
+                            {% if profile.phone %}
+                            <p>
+                                <strong>Phone:</strong>
+                                {{ profile.phone }}
+                            </p>
+                            {% endif %}
+
+
+                            {% if profile.experience %}
+                            <p>
+                                <strong>Experience:</strong>
+                                {{ profile.experience }}
+                            </p>
+                            {% endif %}
+
+
+                            {% if profile.title %}
+                            <p>
+                                <strong>Profession:</strong>
+                                {{ profile.title }}
+                            </p>
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     BIO
+                ========================== -->
+
+                {% if profile.bio %}
+
+                <div class="about-bio">
+
+                    <h3>About Me</h3>
+
+                    <p>
+                        {{ profile.bio }}
+                    </p>
+
+                </div>
+
+                {% endif %}
+                <div class="social-section">
+
+                    <h3>Connect With Me</h3>
+
+                    <p>GitHub: {{ profile.github }}</p>
+                    <p>LinkedIn: {{ profile.linkedin }}</p>
+                    <p>Facebook: {{ profile.facebook }}</p>
+                    <p>Instagram: {{ profile.instagram }}</p>
+
+                    <div class="social-links">
+
+                        <a href="#">
+                            <i class="bi bi-github"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
